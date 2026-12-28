@@ -204,9 +204,8 @@ export default function MyPageScreen() {
       ) : dishes.length === 0 && loadError === null ? (
         <Card radius="3xl" className="gap-4 px-5 py-5">
           <View className="gap-1">
-            <Text className="text-base font-semibold text-ink">아직 저장한 레시피가 없어요</Text>
-            <Text className="text-sm text-ink-soft">
-              채팅에서 추천받은 요리를 저장하면 여기에 모여요.
+            <Text className="text-center text-base font-semibold text-ink">
+              아직 저장한 레시피가 없어요
             </Text>
           </View>
           <Button label="요리 추천받기" onPress={() => router.push('/chat')} />

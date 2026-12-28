@@ -4,9 +4,9 @@ import { Alert, Text, TextInput, View } from 'react-native';
 import { Button, Screen } from '@/components';
 import { useAuth } from '@/context/auth';
 
-/** 계정 설정 — 이름 수정 + 로그아웃 + 회원탈퇴 */
+/** 계정 설정 — 이름 수정 + 회원탈퇴 */
 export default function AccountSettingsScreen() {
-  const { user, updateName, logout, deleteAccount } = useAuth();
+  const { user, updateName, deleteAccount } = useAuth();
 
   const [editing, setEditing] = useState(false);
   const [nameInput, setNameInput] = useState('');
@@ -37,13 +37,6 @@ export default function AccountSettingsScreen() {
     } finally {
       setSaving(false);
     }
-  }
-
-  function confirmLogout() {
-    Alert.alert('로그아웃', '정말 로그아웃할까요?', [
-      { text: '취소', style: 'cancel' },
-      { text: '로그아웃', style: 'destructive', onPress: () => void logout() },
-    ]);
   }
 
   function confirmDelete() {
@@ -124,7 +117,6 @@ export default function AccountSettingsScreen() {
       </View>
 
       <View className="mt-auto gap-3">
-        <Button label="로그아웃" variant="secondary" onPress={confirmLogout} />
         <Button label="회원탈퇴" variant="danger" onPress={confirmDelete} loading={deleting} />
       </View>
     </Screen>
